@@ -26,24 +26,6 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
                 </a>
             ))}
         </div>
-
-        <button class="mobile-menu-button" aria-label="Menu" aria-expanded="false">
-            <Icon icon="list" size="1.25em" />
-        </button>
-    </div>
-
-    <div class="mobile-menu" hidden>
-        <div class="mobile-links">
-            <a href="/tags" class="mobile-link">Tags</a>
-        </div>
-        <div class="mobile-social">
-            {iconLinks.map(({ href, icon, label }) => (
-                <a href={href} class="social-link" target="_blank" rel="noopener">
-                    <span class="sr-only">{label}</span>
-                    <Icon icon={icon} size="1.5em" />
-                </a>
-            ))}
-        </div>
     </div>
 </nav>
 
@@ -83,26 +65,6 @@ window.addEventListener('scroll', () => {
     clearTimeout(scrollTimeout);
     scrollTimeout = window.setTimeout(handleScroll, 10);
 });
-
-function toggleMenu(event: Event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    const menuButton = document.querySelector('.mobile-menu-button');
-    const mobileMenu = document.querySelector('.mobile-menu') as HTMLElement | null;
-
-    if (!menuButton || !mobileMenu) return;
-
-    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', (!isExpanded).toString());
-    mobileMenu.hidden = isExpanded;
-}
-
-function setupMenu() {
-    document.querySelector('.mobile-menu-button')?.addEventListener('click', toggleMenu);
-}
-
-document.addEventListener('astro:page-load', setupMenu);
 </script>
 
 <style>
@@ -113,9 +75,7 @@ document.addEventListener('astro:page-load', setupMenu);
     transform: translateX(-50%);
     z-index: 1000;
     transition: transform 0.3s ease, top 0.3s ease, opacity 0.3s ease;
-    min-width: 420px;
-    width: auto;
-    max-width: 600px;
+    width: min(420px, calc(100% - 2rem));
 }
 
 .nav-scrolled {
@@ -135,18 +95,17 @@ document.addEventListener('astro:page-load', setupMenu);
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28)),
-        rgba(245, 245, 247, 0.38);
-    -webkit-backdrop-filter: blur(24px) saturate(180%) contrast(105%);
-    backdrop-filter: blur(24px) saturate(180%) contrast(105%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    backdrop-filter: blur(12px) saturate(180%);
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-        0 8px 24px rgba(31, 35, 48, 0.12),
-        0 2px 6px rgba(31, 35, 48, 0.08);
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 0 12px rgba(255, 255, 255, 0.3),
+        0 0 0 0.5px rgba(0, 0, 0, 0.08),
+        0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .nav-logo {
@@ -179,7 +138,7 @@ document.addEventListener('astro:page-load', setupMenu);
 
 .nav-link {
     text-decoration: none;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-size: 0.875rem;
     font-weight: 500;
     padding: 0.25rem 0.75rem;
@@ -189,7 +148,6 @@ document.addEventListener('astro:page-load', setupMenu);
 }
 
 .nav-link:hover {
-    color: var(--text-primary);
     background-color: rgba(0, 0, 0, 0.05);
 }
 
@@ -205,7 +163,7 @@ document.addEventListener('astro:page-load', setupMenu);
 }
 
 .social-link {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     transition: color 0.2s ease;
     padding: 0.25rem;
     border-radius: 0.375rem;
@@ -216,39 +174,6 @@ document.addEventListener('astro:page-load', setupMenu);
 
 .social-link:hover {
     color: var(--primary-color);
-}
-
-.mobile-menu-button {
-    display: none;
-    background: none;
-    border: none;
-    padding: 0.75rem;
-    color: var(--text-primary);
-    cursor: pointer;
-    min-width: 44px;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-}
-
-.mobile-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 0;
-    right: 0;
-    background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38)),
-        rgba(245, 245, 247, 0.48);
-    -webkit-backdrop-filter: blur(24px) saturate(180%) contrast(105%);
-    backdrop-filter: blur(24px) saturate(180%) contrast(105%);
-    padding: 1rem 1.5rem;
-    border-radius: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.7),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-        0 12px 32px rgba(31, 35, 48, 0.14);
 }
 
 .sr-only {
@@ -264,77 +189,38 @@ document.addEventListener('astro:page-load', setupMenu);
 }
 
 @media (max-width: 768px) {
-    .nav-container {
-        min-width: unset;
-        width: calc(100% - 3rem);
-        max-width: calc(100% - 3rem);
-    }
-
     .nav-content {
         padding: 0.375rem 0.75rem;
         gap: 0.75rem;
     }
 
-    .nav-links,
-    .nav-social {
-        display: none;
-    }
-
-    .mobile-menu-button {
-        display: block;
-    }
-
-    .mobile-menu:not([hidden]) {
-        display: block;
-    }
-
-    .mobile-links {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        margin-bottom: 1rem;
-        align-items: center;
-    }
-
-    .mobile-link {
-        text-decoration: none;
-        color: var(--text-primary);
-        font-size: 1.125rem;
-        font-weight: 500;
+    /* Larger tap targets for touch screens. */
+    .nav-link,
+    .social-link {
         padding: 0.5rem;
-        text-align: center;
     }
+}
 
-    .mobile-social {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        padding: 1rem 0;
+/* Dual-screen devices: center the bar on the first screen, clear of the hinge. */
+@media (horizontal-viewport-segments: 2) {
+    .nav-container {
+        left: calc(env(viewport-segment-width 0 0) / 2);
+        width: min(420px, calc(env(viewport-segment-width 0 0) - 2rem));
     }
 }
 
 @media (prefers-color-scheme: dark) {
     .nav-content {
         background:
-            linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025)),
-            rgba(24, 24, 26, 0.46);
+            linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
+            rgba(24, 24, 26, 0.35);
         border-color: rgba(255, 255, 255, 0.16);
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.14),
-            inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-            0 10px 28px rgba(0, 0, 0, 0.34),
-            0 2px 8px rgba(0, 0, 0, 0.28);
-    }
-
-    .mobile-menu {
-        background:
-            linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.025)),
-            rgba(24, 24, 26, 0.56);
-        border-color: rgba(255, 255, 255, 0.16);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.14),
-            inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-            0 14px 36px rgba(0, 0, 0, 0.4);
+            inset 0 1px 1px rgba(255, 255, 255, 0.22),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+            inset 0 0 12px rgba(255, 255, 255, 0.05),
+            0 0 0 0.5px rgba(0, 0, 0, 0.5),
+            0 6px 20px rgba(0, 0, 0, 0.35);
     }
 }
 

@@ -15,7 +15,6 @@ const { data, id } = Astro.props.post;
             <h3 class="card-title">{data.title}</h3>
             <div class="metadata">
                 <FormattedDateUtil date={data.pubDate} />
-                <span class="separator">|</span>
                 <div class="tags-container">
                     {data.tags.map((tag) => (
                         <span class="tag">{tag}</span>
@@ -33,24 +32,15 @@ const { data, id } = Astro.props.post;
 	.blog-card {
 		--card-bg: #ffffff;
 		--card-border: #e5e5e7;
-		--card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-		--card-hover-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 
 		background: var(--card-bg);
 		border-radius: 1rem;
 		overflow: hidden;
 		border: 1px solid var(--card-border);
-		box-shadow: var(--card-shadow);
-		transition: all 0.2s ease;
 
 		width: 100%;
 		max-width: 100%;
 		margin: 0 auto;
-	}
-
-	.blog-card:hover {
-		box-shadow: var(--card-hover-shadow);
-		transform: translateY(-1px);
 	}
 
 	.card {
@@ -70,22 +60,23 @@ const { data, id } = Astro.props.post;
 		line-height: 1.4;
 		color: #000000;
 		margin: 0 0 0.5rem 0;
+		transition: color 0.2s ease;
+	}
+
+	.card:hover .card-title,
+	.card:focus-visible .card-title {
+		color: var(--primary-color);
 	}
 
 	.metadata {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.75rem;
 		color: #666666;
 		font-size: 0.875rem;
 		margin-bottom: 0.5rem;
 		flex-wrap: wrap;
-	}
-
-	.separator {
-		color: #cccccc;
-		margin: 0 0.25rem;
 	}
 
 	.tags-container {
@@ -137,8 +128,6 @@ const { data, id } = Astro.props.post;
 		.blog-card {
 			--card-bg: #1d1d1f;
 			--card-border: #2d2d2f;
-			--card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-			--card-hover-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 		}
 
 		.tag {
@@ -160,10 +149,6 @@ const { data, id } = Astro.props.post;
 
 		.metadata {
 			color: #a8a8a8;
-		}
-
-		.separator {
-			color: #4d4d4f;
 		}
 	}
 </style>
