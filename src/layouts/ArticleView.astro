@@ -4,6 +4,7 @@ import type { MarkdownHeading } from 'astro';
 
 import FormattedDateUtil from '../components/FormattedDateUtil.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import CodeCopyButton from '../components/CodeCopyButton.astro';
 import Icon from '../components/Icon.astro';
 
 
@@ -72,6 +73,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         )
     }
 </div>
+<CodeCopyButton />
 
 <style>
 .article-layout {
@@ -103,7 +105,6 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     --heading-color: #000000;
     --code-background: #f6f8fa;
     --background: #f6f8fa;
-    --table-border: #e0e0e0;
     --nav-height: 4rem;
     --safe-padding-top: calc(var(--nav-height) + 2rem + env(safe-area-inset-top, 0px));
 
@@ -265,13 +266,6 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     letter-spacing: -0.02em;
 }
 
-.content :global(a) {
-    word-break: break-word;
-    overflow-wrap: break-word;
-    max-width: 100%;
-    display: inline-block;
-}
-
 .content :global(table) {
     width: 100%;
     margin: 2rem 0;
@@ -282,13 +276,9 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 .content :global(table th),
 .content :global(table td) {
     padding: 0.75rem;
-    border: 1px solid var(--table-border, #e0e0e0);
     text-align: left;
     vertical-align: top;
-    
     white-space: normal;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
     min-width: 100px;
 }
 
@@ -378,7 +368,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     .content :global(table th),
     .content :global(table td) {
-        padding: 0.625rem var(--content-padding);
+        padding: 0.625rem 0.5rem;
     }
 }
 
@@ -387,8 +377,50 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         --text-color: #e0e0e0;
         --heading-color: #ffffff;
         --code-background: #303031;
-        --table-border: #424242;
         --background: #303031;
+    }
+}
+
+/* Dual-screen devices: the article stays on the first screen (see custom.css)
+   and the table of contents fills the second one. */
+@media (horizontal-viewport-segments: 2) {
+    .article-layout,
+    .article-layout[data-toc-open="true"] {
+        display: block;
+        padding: 0;
+    }
+
+    .article-layout > .content,
+    .article-layout[data-toc-open="true"] > .content {
+        max-width: var(--content-width);
+        margin: 0 auto;
+        padding-left: var(--content-padding);
+        padding-right: var(--content-padding);
+    }
+
+    .toc-toggle {
+        display: none;
+    }
+
+    .toc-aside,
+    .article-layout[data-toc-open="true"] > .toc-aside {
+        display: block;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: env(viewport-segment-left 1 0);
+        width: env(viewport-segment-width 1 0);
+        box-sizing: border-box;
+        padding: calc(4rem + 2rem + env(safe-area-inset-top, 0px)) 2rem 2rem;
+        overflow-y: auto;
+    }
+
+    .toc-sticky,
+    .article-layout[data-toc-open="true"] .toc-sticky {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
     }
 }
 
